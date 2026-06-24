@@ -1,0 +1,14 @@
+target/
+.mvn/wrapper/maven-wrapper.jar
+!/.mvn/wrapper/maven-wrapper.properties
+
+.idea/
+.vscode/
+*.iml
+
+.DS_Store
+
+h2-data/
+*.db
+*.mv.db
+*.trace.db
