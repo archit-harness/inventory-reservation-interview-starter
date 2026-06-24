@@ -28,6 +28,8 @@ It should return:
 []
 ```
 
+The app uses an in-memory H2 database by default, so local data resets when the app restarts.
+
 If the app does not start, fix local environment issues before the interview so the session can focus on design and implementation.
 
 ## Existing starter behavior
@@ -206,6 +208,8 @@ The exact response shape can differ, but it must clearly show current stock and 
 - You cannot reserve more than currently available stock.
 - Confirmed reservations consume stock exactly once.
 - Released reservations no longer hold stock.
+- Product stock updates must not make available quantity negative. For example, reject an `onHandQuantity` update below the active reserved quantity, or document and implement an equivalent rule.
+- Product deletion must not leave reservation data inconsistent. For example, reject deleting a product with active reservations, or document and implement an equivalent rule.
 - Invalid state transitions should return `409 Conflict`.
 - Missing resources should return `404 Not Found`.
 - Invalid request bodies should return `400 Bad Request`.

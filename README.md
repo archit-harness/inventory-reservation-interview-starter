@@ -39,10 +39,12 @@ http://localhost:8080/h2-console
 Use these settings:
 
 ```text
-JDBC URL: jdbc:h2:file:./h2-data/inventory
+JDBC URL: jdbc:h2:mem:inventory
 User: sa
 Password:
 ```
+
+The default database is in-memory. Restarting the app resets local data, which keeps the interview setup repeatable.
 
 ## Baseline API
 
